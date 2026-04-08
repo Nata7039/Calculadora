@@ -21,27 +21,41 @@ public class Calculadora extends JFrame{
     public JPanel historial;
     public JPanel operaciones;
     JPanel pantalla;
+    JPanel pantallaArriba;
+    JPanel panatallaAbajo;
     JPanel columna1;
     JPanel columna2;
     JPanel columna3;
     JPanel columna4;
+    JPanel nuevo;
+    JPanel fila1;
 
     public Calculadora(){
         botonesSeleccionados = new ArrayList<>();
         this.setSize(380,500);
         this.setVisible(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setLayout(new BoxLayout(this.getContentPane(), BoxLayout.Y_AXIS));
-       
-       pantalla = new JPanel();
-       pantalla.setLayout(new BorderLayout());
-       pantalla.setPreferredSize(new Dimension(380, 50));
-       this.add(pantalla, BorderLayout.NORTH);
+        this.setLayout(new GridLayout(2,1));
 
-       teclado = new JPanel();
-       teclado.setPreferredSize(new Dimension(380,300));
-       teclado.setLayout(new GridLayout(1,4));
-       this.add(teclado);
+        pantallaArriba = new JPanel();
+        pantallaArriba.setLayout(new GridLayout(1,2));
+        pantallaArriba.setPreferredSize(new Dimension(380,50));
+        this.add(pantallaArriba);
+
+        panatallaAbajo = new JPanel();
+        panatallaAbajo.setLayout(new BoxLayout(panatallaAbajo, BoxLayout.Y_AXIS));
+        panatallaAbajo.setPreferredSize(new Dimension(380,300));
+        this.add(panatallaAbajo);
+
+        nuevo = new JPanel();
+        nuevo.setLayout(new GridLayout(1,2));
+        nuevo.setPreferredSize(new Dimension(380, 60));
+        panatallaAbajo.add(nuevo);
+
+        teclado = new JPanel();
+        teclado.setLayout(new GridLayout(1,4));
+        teclado.setPreferredSize(new Dimension(380, 180));
+        panatallaAbajo.add(teclado);
 
        historial = new JPanel();
        historial.setLayout(new BoxLayout(historial, BoxLayout.Y_AXIS));
@@ -50,9 +64,12 @@ public class Calculadora extends JFrame{
        operaciones = new JPanel();
        operaciones.setLayout(new FlowLayout(FlowLayout.RIGHT));
        operaciones.setPreferredSize(new Dimension(300,50));
-       pantalla.add(operaciones, BorderLayout.CENTER);
-       pantalla.add(historial, BorderLayout.EAST);
+       pantallaArriba.add(operaciones, BorderLayout.CENTER);
+       pantallaArriba.add(historial, BorderLayout.EAST);
 
+       fila1 = new JPanel();
+       fila1.setLayout(new GridLayout(1,2));
+       nuevo.add(fila1);
        columna1 = new JPanel();
        columna1.setLayout(new GridLayout(4,1));
        teclado.add(columna1);
@@ -63,14 +80,17 @@ public class Calculadora extends JFrame{
        columna3.setLayout(new GridLayout(4,1));
        teclado.add(columna3);
        columna4 = new JPanel();
-       columna4.setLayout(new GridLayout(5,1));
+       columna4.setLayout(new GridLayout(4,1));
        teclado.add(columna4);
 
+
        ArrayList<BotonCalculadora> botones = new ArrayList<BotonCalculadora>();
+        fila1.add(new BotonCalculadora("^", BotonCalculadora.OPERADOR, this));
+        fila1.add(new BotonCalculadora("+", BotonCalculadora.OPERADOR, this));
         columna1.add(new BotonCalculadora("1", BotonCalculadora.NUMERO,this));
         columna2.add(new BotonCalculadora("2", BotonCalculadora.NUMERO,this));
         columna3.add(new BotonCalculadora("3", BotonCalculadora.NUMERO,this));
-        columna4.add(new BotonCalculadora("/", BotonCalculadora.OPERADOR,this));
+        columna4.add(new BotonCalculadora("-", BotonCalculadora.OPERADOR,this));
         columna1.add(new BotonCalculadora("4", BotonCalculadora.NUMERO,this));
         columna2.add(new BotonCalculadora("5", BotonCalculadora.NUMERO,this));
         columna3.add(new BotonCalculadora("6", BotonCalculadora.NUMERO,this));
@@ -78,11 +98,10 @@ public class Calculadora extends JFrame{
         columna1.add(new BotonCalculadora("7", BotonCalculadora.NUMERO,this));
         columna2.add(new BotonCalculadora("8", BotonCalculadora.NUMERO,this));
         columna3.add(new BotonCalculadora("9", BotonCalculadora.NUMERO,this));
-        columna4.add(new BotonCalculadora("+", BotonCalculadora.OPERADOR,this));
+        columna4.add(new BotonCalculadora("/", BotonCalculadora.OPERADOR,this));
         columna1.add(new BotonCalculadora("0", BotonCalculadora.NUMERO,this));
         columna2.add(new BotonCalculadora(".", BotonCalculadora.PUNTO,this));
         columna3.add(new BotonCalculadora("Borrar", BotonCalculadora.BORRAR,this));
-        columna4.add(new BotonCalculadora("-", BotonCalculadora.OPERADOR,this));
         columna4.add(new BotonCalculadora("=", BotonCalculadora.IGUAL,this));
 
         for (BotonCalculadora botonCalculadora : botones) {

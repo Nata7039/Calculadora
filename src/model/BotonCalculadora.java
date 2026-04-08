@@ -101,7 +101,7 @@ public class BotonCalculadora extends JButton{
                     return;
                 }
                 String operacion = obtenerOperacion();
-                if (!operacion.contains("+") && !operacion.contains("-") && !operacion.contains("*") && !operacion.contains("*") && !operacion.contains("/")) {
+                if (!operacion.contains("+") && !operacion.contains("-") && !operacion.contains("*") && !operacion.contains("*") && !operacion.contains("/") && !operacion.contains("^")) {
                     return;
                 }
                 double resultado = calcularResultado();
@@ -148,14 +148,34 @@ public class BotonCalculadora extends JButton{
             case DIVISION:
                 return numero1 / numero2;
             case POTENCIA:
-                return Math.pow(numero1, numero2);
+                return potencia(numero1, numero2);
             default:
                 return 0;
         }
     }
 
+    private double potencia(double numero1, double numero2){
+        double resultado = 1;
+        for (int i = 1; i <= numero2; i++) {
+            resultado *= numero1;
+        }
+        return resultado;
+    }
+
     private double calcularResultado(){
         ArrayList<BotonCalculadora> lista = new ArrayList<BotonCalculadora>(ventana.botonesSeleccionados);
+        for (int i = 1; i < lista.size(); i+=2) {
+            String operador = lista.get(i).getEtiqueta();
+            if (operador.equals("^")) {
+                double numero1 = Double.parseDouble(lista.get(i-1).getEtiqueta());
+                double numero2 = Double.parseDouble(lista.get(i+1).getEtiqueta());
+                double resultado = lista.get(i).operar(numero1, numero2);
+                lista.set(i-1, new BotonCalculadora(String.valueOf(resultado), BotonCalculadora.NUMERO, ventana));
+                lista.remove(i);
+                lista.remove(i);
+                i-=2;
+            }
+        }
         for (int i = 1; i < lista.size(); i+=2) {
             String operador = lista.get(i).getEtiqueta();
             if (operador.equals("/")||operador.equals("*")) {
@@ -208,6 +228,4 @@ public class BotonCalculadora extends JButton{
     public static int getPunto() {
         return PUNTO;
     }
-
-    //
 }
