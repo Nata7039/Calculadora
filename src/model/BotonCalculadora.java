@@ -26,6 +26,7 @@ public class BotonCalculadora extends JButton{
     public static final String RESTA = "-";
     public static final String MULTIPLICACION = "*";
     public static final String DIVISION = "/";
+    public static final String POTENCIA = "^";
 
     public BotonCalculadora(String etiqueta, int comportamiento, Calculadora ventana){
         super(etiqueta);
@@ -146,6 +147,8 @@ public class BotonCalculadora extends JButton{
                 return numero1 * numero2;
             case DIVISION:
                 return numero1 / numero2;
+            case POTENCIA:
+                return Math.pow(numero1, numero2);
             default:
                 return 0;
         }
